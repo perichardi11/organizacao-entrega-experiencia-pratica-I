@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>ONG Esperança Viva - Cadastro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulário de cadastro para voluntários e apoiadores da ONG Esperança Viva.">
+</head>
+<body>
+    <header>
+        <h1>Cadastro de Voluntários e Apoiadores</h1>
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario">Preencha seus dados</h2>
+            <p>Os campos marcados com * são obrigatórios.</p>
+
+            <figure>
+                <img src="assets/img/cadastro.jpg" alt="Voluntário preenchendo formulário de cadastro da ONG">
+                <figcaption>Seu cadastro ajuda a organizar as ações de voluntariado e doações.</figcaption>
+            </figure>
+
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Dados pessoais</legend>
+
+                    <div>
+                        <label for="nome-completo">Nome completo *</label>
+                        <input type="text" id="nome-completo" name="nome-completo" required minlength="5">
+                    </div>
+
+                    <div>
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div>
+                        <label for="cpf">CPF *</label>
+                        <input type="text" id="cpf" name="cpf" required inputmode="numeric" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" placeholder="000.000.000-00">
+                    </div>
+
+                    <div>
+                        <label for="telefone">Telefone *</label>
+                        <input type="tel" id="telefone" name="telefone" required maxlength="15" placeholder="(00) 00000-0000">
+                    </div>
+
+                    <div>
+                        <label for="data-nascimento">Data de nascimento *</label>
+                        <input type="date" id="data-nascimento" name="data-nascimento" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Endereço</legend>
+
+                    <div>
+                        <label for="endereco">Endereço *</label>
+                        <input type="text" id="endereco" name="endereco" required>
+                    </div>
+
+                    <div>
+                        <label for="cep">CEP *</label>
+                        <input type="text" id="cep" name="cep" required inputmode="numeric" maxlength="9" pattern="\d{5}-\d{3}" placeholder="00000-000">
+                    </div>
+
+                    <div>
+                        <label for="cidade">Cidade *</label>
+                        <input type="text" id="cidade" name="cidade" required>
+                    </div>
+
+                    <div>
+                        <label for="estado">Estado *</label>
+                        <input type="text" id="estado" name="estado" required maxlength="2" placeholder="UF">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Interesse</legend>
+
+                    <div>
+                        <label for="tipo-participacao">Como deseja participar?</label>
+                        <select id="tipo-participacao" name="tipo-participacao">
+                            <option value="voluntario">Quero ser voluntário(a)</option>
+                            <option value="doador">Quero ser doador(a)</option>
+                            <option value="ambos">Quero ser voluntário(a) e doador(a)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <span>Áreas de interesse:</span><br>
+                        <label><input type="checkbox" name="area-interesse" value="educacao"> Educação</label>
+                        <label><input type="checkbox" name="area-interesse" value="saude"> Saúde</label>
+                        <label><input type="checkbox" name="area-interesse" value="renda"> Geração de renda</label>
+                        <label><input type="checkbox" name="area-interesse" value="comunicacao"> Comunicação</label>
+                    </div>
+
+                    <div>
+                        <label for="mensagem">Mensagem adicional</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" cols="40" placeholder="Conte um pouco sobre você e sua motivação."></textarea>
+                    </div>
+                </fieldset>
+
+                <button type="submit">Enviar cadastro</button>
+                <button type="reset">Limpar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ONG Esperança Viva - Cadastro de voluntários e apoiadores.</p>
+    </footer>
+
+    <script>
+        function aplicarMascara(valor, tipo) {
+            const apenasNumeros = valor.replace(/\D/g, '');
+
+            if (tipo === 'cpf') {
+                return apenasNumeros
+                    .replace(/(\d{3})(\d)/, '$1.$2')
+                    .replace(/(\d{3})(\d)/, '$1.$2')
+                    .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            }
+
+            if (tipo === 'telefone') {
+                return apenasNumeros
+                    .replace(/(\d{2})(\d)/, '($1) $2')
+                    .replace(/(\d{5})(\d{4})$/, '$1-$2');
+            }
+
+            if (tipo === 'cep') {
+                return apenasNumeros
+                    .replace(/(\d{5})(\d{3})$/, '$1-$2');
+            }
+
+            return valor;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const cpfInput = document.getElementById('cpf');
+            const telefoneInput = document.getElementById('telefone');
+            const cepInput = document.getElementById('cep');
+
+            cpfInput.addEventListener('input', function () {
+                this.value = aplicarMascara(this.value, 'cpf');
+            });
+
+            telefoneInput.addEventListener('input', function () {
+                this.value = aplicarMascara(this.value, 'telefone');
+            });
+
+            cepInput.addEventListener('input', function () {
+                this.value = aplicarMascara(this.value, 'cep');
+            });
+        });
+    </script>
+</body>
+</html>
